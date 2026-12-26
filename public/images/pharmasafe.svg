@@ -21,7 +21,7 @@
     <text x="84" y="282">Settings</text></g>
   <path stroke="#6a8884" stroke-width="1.6" fill="none" d="M64 165h5l2 2h6v9H64zM65 200h11v12H65zM68 206l2 2 4-5M65 248v-6m5 6v-12m5 12v-9M64 275h12m-12 5h12m-8-8v6m5 0v5"/>
   <text x="184" y="134" font-size="18" font-weight="bold">Case dashboard</text>
-  <rect x="415" y="116" width="82" height="25" rx="6" fill="#087762"/><text x="425" y="133" font-size="11" fill="white">＋ New case</text>
+  <rect x="415" y="116" width="82" height="25" rx="6" fill="#087762"/><text x="425" y="133" font-size="11" fill="white">+ New case</text>
   <g fill="white" stroke="#e8eeee"><rect x="184" y="156" width="97" height="64" rx="6"/><rect x="291" y="156" width="97" height="64" rx="6"/><rect x="398" y="156" width="99" height="64" rx="6"/><rect x="184" y="233" width="313" height="128" rx="7"/></g>
   <g font-size="11" fill="#4e6663"><text x="196" y="176">Total cases</text><text x="303" y="176">In review</text><text x="410" y="176">Completed</text></g>
   <g font-size="22" font-weight="bold"><text x="196" y="206">128</text><text x="303" y="206">32</text><text x="410" y="206">96</text></g>
