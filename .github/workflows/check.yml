@@ -39,3 +39,7 @@ jobs:
           for site in https://pharmasafe-frontend.onrender.com/ https://codovate.in/; do
             curl --proto '=https' --location --max-time 35 --fail --silent --show-error --output "$RUNNER_TEMP/product.html" --write-out "$site %{response_code}\\n" "$site" && grep -ioE '<title[^>]*>[^<]{1,120}' "$RUNNER_TEMP/product.html"
           done
+      - name: Compare the deployed portfolio and PDF with the build
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: node scripts/check-live.mjs

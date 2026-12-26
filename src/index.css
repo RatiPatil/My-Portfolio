@@ -32,7 +32,7 @@ img {display:block; height:auto; max-width:100%}
 .progress {position:absolute; left:0; bottom:-1px; height:2px; width:100%; transform-origin:left; transform:scaleX(0); background:var(--brand)}
 .bar,nav,.controls,.logo,.actions,.links,.profiles,.rail,.viewport,.ticker,.ticker li,.heading,.row,footer,.contact,.contact-actions {display:flex; align-items:center}
 .bar {height:calc(var(--bar) - 1px); justify-content:space-between}
-.logo {font:700 19px/1 Manrope,Arial,sans-serif; letter-spacing:-.05em; gap:10px}
+.logo {font:700 19px/1 Manrope,Arial,sans-serif; letter-spacing:-.037em; word-spacing:.03em; gap:10px}
 .logo img {margin-left:-4px; transition:transform .4s var(--ease)}
 .logo:hover img {transform:translateY(-2px) rotate(-7deg)}
 nav {gap:clamp(19px,2.7vw,42px)}
@@ -69,10 +69,10 @@ nav a[aria-current]:after {transform:scaleX(1)}
 .availability span {width:8px; height:8px; border-radius:100%; background:#32db9b; position:relative; margin-left:4px; box-shadow:0 0 10px #15e39747}
 .availability span:after {content:''; position:absolute; inset:0; border-radius:50%; background:#30d89b5c; animation:pulse 2.6s ease-out infinite}
 h1,h2,h3,.role {font-family:Manrope,Arial,sans-serif; letter-spacing:-.05em; line-height:1.12; font-weight:700}
-h1 {font-size:clamp(54px,6.45vw,92px); letter-spacing:-.072em; margin:17px 0 13px}
+h1 {font-size:clamp(54px,6.45vw,92px); letter-spacing:-.056em; word-spacing:.055em; margin:17px 0 13px}
 h1 span,h2 span {color:var(--brand)}
-.role {font-size:clamp(25px,2.77vw,39px); color:var(--accent); letter-spacing:-.048em}
-.summary {color:var(--text); max-width:min(92%,512px); font-size:clamp(17px,1.34vw,19px); margin:23px 0 32px; line-height:1.65; letter-spacing:-.008em}
+.role {font-size:clamp(25px,2.77vw,39px); color:var(--accent); letter-spacing:-.04em; word-spacing:.025em}
+.summary {color:var(--text); text-wrap:balance; max-width:min(93%,530px); font-size:clamp(17px,1.34vw,19px); margin:23px 0 32px; line-height:1.65; letter-spacing:-.008em}
 .actions {gap:14px}
 .links {gap:24px; margin-top:29px; color:var(--secondary)}
 .profiles {gap:11px; margin-inline:-6px}
@@ -82,7 +82,7 @@ h1 span,h2 span {color:var(--brand)}
 .location {font-size:14px; gap:6px; padding-left:22px; border-left:1px solid var(--edge); line-height:20px; color:var(--text)}
 .location svg {width:16px; height:16px}
 .portrait {position:relative; width:100%; height:100%; align-self:end; pointer-events:none}
-.celestial {position:absolute; top:53%; left:52%; width:90%; aspect-ratio:1; translate:calc(-50% + var(--dx,0px)) calc(-50% + var(--dy,0px)); transition:translate .8s var(--ease); animation:haloIn 1.3s var(--ease) both}
+.celestial {position:absolute; top:57%; left:52%; width:88%; aspect-ratio:1; translate:calc(-50% + var(--dx,0px)) calc(-50% + var(--dy,0px)); transition:translate .8s var(--ease); animation:haloIn 1.3s var(--ease) both}
 .disc,.orbit,.stars {position:absolute; inset:0; border-radius:50%}
 .disc {background:radial-gradient(ellipse at 51% 62%,#4173ff 0%,#2e62fc 34%,#1748d3 58%,#1848b4a3 74%,#0b235633 86%); box-shadow:inset 0 0 38px #7faaff28,0 0 130px #1b56fb5c; mask-image:linear-gradient(#000 63%,transparent 97%); animation:breathe 5s ease-in-out infinite alternate}
 .orbit {border:1px solid #739bff48; animation:spin 42s linear infinite}
@@ -115,7 +115,7 @@ h1 span,h2 span {color:var(--brand)}
 .block {padding-block:82px 92px}
 .block+.block {border-top:1px solid var(--line)}
 .heading,.row,.contact,footer {justify-content:space-between; gap:18px}
-h2 {font-size:clamp(34px,3.35vw,50px); letter-spacing:-.059em}
+h2 {font-size:clamp(34px,3.35vw,50px); letter-spacing:-.047em; word-spacing:.05em}
 .text-link,.live {color:var(--accent); font-size:15px; font-weight:bold; gap:6px}
 .text-link svg,.live svg {width:17px; height:17px}
 .projects {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 30px; margin-top:38px}
@@ -136,7 +136,12 @@ h3 {font-size:30px; margin:7px 0 11px; letter-spacing:-.04em}
 h3 a:after {content:''; position:absolute; inset:0; border-radius:20px}
 .details p,.timeline p,.skills p,dialog p,.contact p,footer p {color:var(--text); font-size:16px; line-height:1.65}
 .tools {display:block; font-size:14px; color:var(--secondary); margin-top:22px}
-.live {position:absolute; right:28px; bottom:24px; padding:6px 0; font-size:14px; z-index:1}
+.live {position:absolute; right:28px; bottom:23px; padding:6px 0; font-size:14px; z-index:1}
+.live:before {content:''; width:6px; height:6px; background:#2ad299; border-radius:50%; margin-right:2px}
+.text-link:hover,.live:hover {color:var(--ink)}
+@media(min-width:1121px) {
+  .details:has(.live) .tools {padding-right:116px}
+}
 dialog {width:min(92%,566px); border:1px solid var(--edge); border-radius:20px; padding:40px; background:var(--paper); color:var(--ink); max-height:86dvh}
 dialog[open] {animation:open .36s var(--ease)}
 dialog::backdrop {background:#020610b8; backdrop-filter:blur(8px); animation:fade .3s}
@@ -194,6 +199,9 @@ footer>a svg {width:16px; transform:rotate(180deg)}
 ::view-transition-old(root),::view-transition-new(root) {animation-duration:.4s}
 :root[data-paused] :is(.ticker,.disc,.orbit,.stars),:root[data-paused] .availability span:after {animation-play-state:paused}
 :root[data-paused] :is(.appear,.bio>*,.headshot,.celestial) {animation:none}
+@media(min-width:961px) and (max-width:1160px) {
+  .celestial {top:50%}
+}
 @media(max-width:1120px) {
   .wrap {width:89%}
   .intro {min-height:530px}
@@ -253,11 +261,11 @@ footer>a svg {width:16px; transform:rotate(180deg)}
 }
 @media(max-width:720px) {
   :root {--bar:65px}
-  .hero {background:radial-gradient(ellipse 60% 42% at center 22%,#214dce39,transparent 95%)}
-  .hero:before {mask-image:linear-gradient(black,transparent 56%); background-size:40px 40px}
+  .hero {background:radial-gradient(ellipse 60% 36% at center 18%,#214dce39,transparent 95%)}
+  .hero:before {mask-image:linear-gradient(black,transparent 37%); background-size:40px 40px}
   [data-theme=light] .hero {background:radial-gradient(ellipse 65% 40% at 50% 26%,#c4daff,transparent)}
   .intro {display:flex; flex-direction:column-reverse; min-height:auto; text-align:center}
-  .portrait {width:min(78vw,320px); height:min(69vw,290px); align-self:center}
+  .portrait {width:min(78vw,320px); height:min(calc(69vw + 14px),302px); align-self:center}
   .headshot {width:95%; left:50%; bottom:0}
   .celestial {width:77%; top:59%; bottom:auto; left:50%; translate:-50% -50%}
   .portrait:after {height:26%; width:178%; left:-39%}

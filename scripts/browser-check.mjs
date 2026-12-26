@@ -44,6 +44,14 @@ try {
     await page.waitForURL('**/#projects')
     await page.waitForFunction(() => Math.abs(document.querySelector('#projects').getBoundingClientRect().top -
       document.querySelector('header').offsetHeight) < 3)
+    if (width === 1440 || width === 390) {
+      await page.waitForFunction(() => [...document.querySelectorAll('.cover img')].slice(0,2).every(img => img.complete && img.naturalWidth))
+      await page.evaluate(() => Promise.all(document.querySelectorAll('.project')[0].getAnimations().map(a => a.finished)))
+      await page.screenshot({ path: 'screenshots/projects-' + width + '.png' })
+      for (const name of ['PharmaSafe','Codovate']) {
+        await page.getByRole('link', {name: 'Live demo of ' + name}).click({trial:true})
+      }
+    }
     for (const id of ['codovate','pharmasafe','codefledge','lingua']) {
       const card = page.locator('[data-dialog="' + id + '"]')
       await card.click()
