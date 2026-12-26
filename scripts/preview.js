@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { readFileSync, readdirSync } from 'node:fs'
 import { extname } from 'node:path'
 const types = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.css':'text/css',
-  '.svg':'image/svg+xml', '.woff':'font/woff', '.webp':'image/webp', '.pdf':'application/pdf' }
+  '.ico':'image/x-icon', '.svg':'image/svg+xml', '.woff':'font/woff', '.webp':'image/webp', '.pdf':'application/pdf' }
 const config = JSON.parse(readFileSync('vercel.json'))
 const files = new Set(readdirSync('dist', {recursive:true}).map(file => '/' + file.replaceAll('\\','/')))
 createServer((req, res) => {

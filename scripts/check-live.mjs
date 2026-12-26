@@ -3,13 +3,14 @@ import {readFileSync} from 'node:fs'
 import {setTimeout as delay} from 'node:timers/promises'
 
 const domain = 'https://ratikantpatil.netlify.app'
-const files = ['/index.html','/main.js','/index.css','/resume/Ratikant_Patil_Resume.pdf',
+const files = ['/index.html','/ratikant-r.svg','/favicon.ico','/main.js','/index.css','/resume/Ratikant_Patil_Resume.pdf',
   '/images/ratikant-patil.webp','/images/lingua.svg','/images/pharmasafe.svg','/images/codovate.svg']
 const updated = new Set()
 function checkPage(bytes) {
   const html = bytes.toString()
   const demos = [...html.matchAll(/<a\b[^>]*class=["']?live\b[^>]*>/g)].map(match => match[0])
-  return html.includes('Java Full Stack Intern') && html.includes('I co-founded Codovate') &&
+  return /<link[^>]+rel=["']?icon["']?[^>]+ratikant-r\.svg/.test(html) &&
+    html.includes('Java Full Stack Intern') && html.includes('I co-founded Codovate') &&
     html.includes('/resume/Ratikant_Patil_Resume.pdf') && html.includes('portrait-shape') &&
     demos.some(tag => tag.includes('https://codovate.in/')) &&
     demos.some(tag => tag.includes('https://pharmasafe-frontend.onrender.com/'))

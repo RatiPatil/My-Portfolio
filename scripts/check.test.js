@@ -30,6 +30,17 @@ test('Both featured applications have live links on their cards and in their dia
   }
 })
 
+test('The tab icon uses the header logo with a multi-size ICO fallback', () => {
+  const logo = html.match(/class="logo"[^>]*><img src="([^"]+)"/)[1]
+  assert.equal(logo, '/ratikant-r.svg')
+  assert.ok(html.includes('<link rel="icon" href="' + logo + '"'))
+  assert.ok(html.includes('<link rel="icon" href="/favicon.ico"'))
+  const ico = readFileSync('dist/favicon.ico')
+  assert.equal(ico.readUInt16LE(2), 1)
+  assert.equal(ico.readUInt16LE(4), 3)
+  assert.deepEqual([6,22,38].map(pos => ico[pos]), [16,32,48])
+})
+
 test('All local assets resolve and a PDF is included', () => {
   for (const [,path] of (html + read('dist/index.css')).matchAll(/(?:src="|href="|url\()(\/[^")]+)/g)) {
     assert.ok(existsSync('dist' + path), path)
@@ -40,7 +51,7 @@ test('All local assets resolve and a PDF is included', () => {
 
 test('Build contains only approved web assets and no external resources', () => {
   for (const path of readdirSync('dist', { recursive: true, withFileTypes: true })) {
-    if (!path.isDirectory()) assert.match(path.name, /^(?:LICENSE\.txt|index\.html|index\.css|main\.js|theme\.js|Ratikant_Patil_Resume\.pdf|ratikant-patil\.webp|[\w-]+\.woff|[\w-]+-OFL\.txt|[\w-]+\.svg)$/)
+    if (!path.isDirectory()) assert.match(path.name, /^(?:favicon\.ico|LICENSE\.txt|index\.html|index\.css|main\.js|theme\.js|Ratikant_Patil_Resume\.pdf|ratikant-patil\.webp|[\w-]+\.woff|[\w-]+-OFL\.txt|[\w-]+\.svg)$/)
   }
   assert.doesNotMatch(html, /<(?:script|img|link(?! rel="canonical"))\b[^>]*(?:src|href)="(?!\/(?!\/))/i)
   assert.doesNotMatch(html, /\son\w+=|<iframe|javascript:/i)
