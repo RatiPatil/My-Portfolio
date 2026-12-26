@@ -34,7 +34,7 @@ test('Build contains only approved web assets and no external resources', () => 
   for (const path of readdirSync('dist', { recursive: true, withFileTypes: true })) {
     if (!path.isDirectory()) assert.match(path.name, /^(?:index\.html|index\.css|main\.js|theme\.js|Ratikant_Patil_Resume\.pdf|ratikant-patil\.webp|[\w-]+\.woff|[\w-]+-OFL\.txt|[\w-]+\.svg)$/)
   }
-  assert.doesNotMatch(html, /<(?:script|img|link)\b[^>]*(?:src|href)="(?!\/(?!\/))/i)
+  assert.doesNotMatch(html, /<(?:script|img|link(?! rel="canonical"))\b[^>]*(?:src|href)="(?!\/(?!\/))/i)
   assert.doesNotMatch(html, /\son\w+=|<iframe|javascript:/i)
   for (const [tag] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener noreferrer"/)
 })

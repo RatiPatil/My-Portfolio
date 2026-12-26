@@ -1,5 +1,7 @@
 # Ratikant Patil · Java Full Stack Developer
 
+[Live portfolio](https://ratikantpatil.netlify.app/) · [Resume (PDF)](https://ratikantpatil.netlify.app/resume/Ratikant_Patil_Resume.pdf)
+
 A single-page portfolio with project summaries, an accessible resume download and direct contact links. The project illustrations are original interface mockups with sample data. Each project links to its own source repository.
 
 ## Local development
