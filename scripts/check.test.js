@@ -14,11 +14,19 @@ test('Section links, dialogs and project repositories agree', () => {
     assert.ok(ids.includes(id), id)
   }
   const projects = [...html.matchAll(/<article class="project"[\s\S]*?<\/article>/g)]
-  assert.equal(projects.length, 3)
+  assert.equal(projects.length, 4)
   for (const [project] of projects) {
-    const urls = [...project.matchAll(/href="(https:\/\/github.com\/RatiPatil\/[^"]+)"/g)]
-    assert.equal(urls.length, 2)
-    assert.equal(urls[0][1], urls[1][1])
+    const [,href,id] = project.match(/<a href="(https:[^"]+)" data-dialog="([^"]+)"/)
+    const [,dialog] = project.split('<dialog id="' + id + '"')
+    assert.ok(dialog.includes('href="' + href + '"'))
+    assert.ok(project.includes('src="/images/' + id + '.svg"'))
+  }
+})
+
+test('Both featured applications have live links on their cards and in their dialogs', () => {
+  for (const url of ['https://codovate.in/', 'https://pharmasafe-frontend.onrender.com/']) {
+    assert.ok(html.includes('class="live" href="' + url + '"'))
+    assert.ok(html.includes('class="button primary" href="' + url + '"'))
   }
 })
 
@@ -32,7 +40,7 @@ test('All local assets resolve and a PDF is included', () => {
 
 test('Build contains only approved web assets and no external resources', () => {
   for (const path of readdirSync('dist', { recursive: true, withFileTypes: true })) {
-    if (!path.isDirectory()) assert.match(path.name, /^(?:index\.html|index\.css|main\.js|theme\.js|Ratikant_Patil_Resume\.pdf|ratikant-patil\.webp|[\w-]+\.woff|[\w-]+-OFL\.txt|[\w-]+\.svg)$/)
+    if (!path.isDirectory()) assert.match(path.name, /^(?:LICENSE\.txt|index\.html|index\.css|main\.js|theme\.js|Ratikant_Patil_Resume\.pdf|ratikant-patil\.webp|[\w-]+\.woff|[\w-]+-OFL\.txt|[\w-]+\.svg)$/)
   }
   assert.doesNotMatch(html, /<(?:script|img|link(?! rel="canonical"))\b[^>]*(?:src|href)="(?!\/(?!\/))/i)
   assert.doesNotMatch(html, /\son\w+=|<iframe|javascript:/i)

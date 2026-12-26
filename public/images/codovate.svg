@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 328" font-family="Arial,sans-serif">
+ <defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#5944cd"/><stop offset="1" stop-color="#8958e4"/></linearGradient>
+  <filter id="shadow"><feDropShadow dy="8" stdDeviation="11" flood-color="#402e8c" flood-opacity=".24"/></filter>
+ </defs>
+ <rect x="38" y="35" width="484" height="370" rx="14" fill="#fff" filter="url(#shadow)"/>
+ <path d="M38 79H522M159 79V328" stroke="#edeaf5"/>
+ <path d="M159 80H522V328H159Z" fill="#f8f8fe"/>
+ <path d="M72 50l-6 7 6 7M59 50l-6 7 6 7M79 51l5 6-5 6" fill="none" stroke="#7451e1" stroke-linejoin="round" stroke-linecap="round" stroke-width="3"/>
+ <text x="91" y="63" fill="#181536" font-weight="bold" font-size="16" letter-spacing="-.5">Codovate</text>
+ <g font-size="9.7" fill="#585571"><text x="292" y="61">Learn</text><text x="342" y="61">Projects</text><text x="400" y="61">Community</text></g>
+ <circle cx="492" cy="57" r="12" fill="#ddd5ff"/><text x="486" y="60.5" font-size="9" fill="#6943c8" font-weight="bold">RP</text>
+ <rect x="50" y="99" width="98" height="25" rx="5" fill="#efeafa"/>
+ <g font-size="10" fill="#595670"><text x="76" y="115" font-weight="bold" fill="#6344d5">Dashboard</text><text x="76" y="147">My learning</text><text x="76" y="179">Practice</text><text x="76" y="211">Teams</text><text x="76" y="243">Placements</text></g>
+ <g stroke="#766d95" stroke-width="1.3" fill="none" stroke-linecap="round">
+  <path d="M58 139h11v8H58zm5 0v8m-2 25-4 4 4 4m5-8 4 4-4 4m-9 31q5-7 11 0m-10 25h11v8H58zm3 0v-2h5v2"/><circle cx="63" cy="204" r="2.4"/>
+ </g>
+ <path fill="#7956d9" d="M58 107h4v4h-4zm6 0h4v4h-4zm-6 6h4v4h-4zm6 0h4v4h-4z"/>
+ <rect x="176" y="99" width="329" height="97" rx="10" fill="url(#bg)"/>
+ <g fill="#fff"><text x="192" y="123" font-size="9" letter-spacing="1">JAVA FUNDAMENTALS</text><text x="191" y="148" font-size="17" font-weight="bold">Arrays and strings</text><text x="192" y="174" font-size="10.5">Continue learning  →</text></g>
+ <g stroke="#ded7ff" fill="none" stroke-linejoin="round">
+  <path d="M408 161l34-17 34 17-34 17zm0 0v7l34 17 34-17v-7m-34 17v7" fill="#6f51cb"/>
+  <path d="M408 148l34-17 34 17-34 17zm0 0v7l34 17 34-17v-7m-34 17v7" fill="#9576ea"/>
+  <path d="M408 135l34-17 34 17-34 17zm0 0v7l34 17 34-17v-7m-34 17v7" fill="#b9a0ff"/>
+  <path d="M436 132l-6 3 6 3m12-6 6 3-6 3m-3-9-6 12" stroke="white" stroke-width="2"/>
+ </g>
+ <text x="177" y="222" font-size="13" font-weight="bold" fill="#272246">Practice problems</text>
+ <g fill="white" stroke="#eae8f3"><rect x="176" y="234" width="329" height="35" rx="6"/><rect x="176" y="275" width="329" height="35" rx="6"/><rect x="176" y="316" width="329" height="35" rx="6"/></g>
+ <g font-size="10.5" fill="#302b49"><text x="208" y="255">Reverse a string</text><text x="208" y="296">Find the missing number</text></g>
+ <circle cx="192" cy="251" r="6" fill="#2aad89"/><path d="M189 251l2 2 4-4" stroke="white" stroke-width="1.3" fill="none"/><circle cx="192" cy="292" r="5" stroke="#9b99ba" fill="none"/>
+ <g font-size="10"><text x="451" y="255" fill="#068457">Easy</text><text x="442" y="296" fill="#a46121">Medium</text></g>
+</svg>

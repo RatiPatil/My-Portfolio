@@ -17,3 +17,25 @@ jobs:
         with:
           persist-credentials: false
       - run: npm test
+      - name: Check responsive layouts and interactions in Chrome
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node scripts/preview.js &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 4 --retry-connrefused -fsS http://127.0.0.1:4173/ -o /dev/null
+          node scripts/browser-check.mjs
+      - name: Keep the responsive previews for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: responsive-previews
+          path: screenshots/
+          retention-days: 3
+      - name: Check public project destinations
+        if: always() && github.event_name == 'push'
+        continue-on-error: true
+        run: |
+          for site in https://pharmasafe-frontend.onrender.com/ https://codovate.in/; do
+            curl --proto '=https' --location --max-time 35 --fail --silent --show-error --output "$RUNNER_TEMP/product.html" --write-out "$site %{response_code}\\n" "$site" && grep -ioE '<title[^>]*>[^<]{1,120}' "$RUNNER_TEMP/product.html"
+          done

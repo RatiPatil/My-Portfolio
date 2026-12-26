@@ -1,4 +1,5 @@
-// Apply the visitor's preference before the first paint, even on a slow load.
+// Set the saved palette and motion preference before the first paint.
 try {
-  if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
-} catch { /* Storage can be disabled. */ }
+  if (localStorage.getItem('palette') === 'light') document.documentElement.dataset.theme = 'light'
+  if (localStorage.getItem('motion') === 'paused') document.documentElement.dataset.paused = 'true'
+} catch { /* Browser storage is optional. */ }

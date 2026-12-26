@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 40" fill="#112b25">
-  <style>@media(prefers-color-scheme:dark){path{fill:#fff}}</style>
-  <path fill-rule="evenodd" d="M3 4h15c8.7 0 13.5 4.3 13.5 11.6 0 5.1-2.8 8.6-7.3 10.3L31.7 36h-8.5l-6.8-9.3h-6.1V36H3zm7.3 6.5v9.9h7.5c4.2 0 6.3-1.7 6.3-5s-2.1-4.9-6.3-4.9zM34 4h14c8.7 0 13.3 4.6 13.3 11.7 0 7.3-5.3 11.8-13.7 11.8h-6.3V36H34zm7.3 6.5V21h6.3c4.1 0 6.3-1.8 6.3-5.3 0-3.4-2.2-5.2-6.3-5.2z"/>
-  <circle cx="58.5" cy="33" r="4" fill="#12916c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" fill="none">
+  <defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#9bc2ff"/><stop offset="1" stop-color="#2663ff"/></linearGradient></defs>
+  <path fill="url(#a)" d="M6 4h18.5a11.8 11.8 0 0 1 2.1 23.4L38 38H26L8 20h16.2a4 4 0 1 0 0-8H6Z"/>
+  <path d="M6 24v14h13Z" fill="#508cff"/>
 </svg>
