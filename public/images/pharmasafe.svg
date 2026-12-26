@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 328" font-family="Arial,sans-serif" fill="#1a3836">
+  <defs>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a3e4d0"/><stop offset="1" stop-color="white"/></linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#13594c" flood-opacity=".22"/></filter>
+  </defs>
+  <rect x="44" y="42" width="472" height="346" rx="15" fill="white" filter="url(#s)"/>
+  <path fill="#f4f8f9" d="M165 98H516V328H165Z"/>
+  <path stroke="#e4e9ea" d="M44 98H516"/>
+  <g transform="translate(64 55)">
+    <rect width="30" height="30" rx="9" fill="#087762"/>
+    <path d="M8 15h14M15 8v14" stroke="white" stroke-width="5" stroke-linecap="round"/>
+    <text x="39" y="22" font-size="21" font-weight="bold" letter-spacing="-.7">PharmaSafe</text>
+    <circle cx="419" cy="15" r="14" fill="#dcf4eb"/>
+    <circle cx="419" cy="12" r="4" fill="#367767"/><path d="M412 22a7 6 0 0 1 14 0" fill="#367767"/>
+    <path d="M387 19h-13l2-4v-3a4.5 4.5 0 0 1 9 0v3zM379 22h3" stroke="#617777" stroke-width="1.6" fill="none"/>
+  </g>
+  <rect x="54" y="118" width="101" height="29" rx="6" fill="#e2f5ee"/>
+  <path fill="#0b876d" d="M64 127h5v5h-5zM71 127h5v5h-5zM64 134h5v5h-5zM71 134h5v5h-5z"/>
+  <g font-size="11.5"><text x="84" y="137" fill="#00775f" font-weight="bold">Overview</text>
+    <text x="84" y="174">My cases</text><text x="84" y="210">Reviews</text><text x="84" y="246">Reports</text>
+    <text x="84" y="282">Settings</text></g>
+  <path stroke="#6a8884" stroke-width="1.6" fill="none" d="M64 165h5l2 2h6v9H64zM65 200h11v12H65zM68 206l2 2 4-5M65 248v-6m5 6v-12m5 12v-9M64 275h12m-12 5h12m-8-8v6m5 0v5"/>
+  <text x="184" y="134" font-size="18" font-weight="bold">Case dashboard</text>
+  <rect x="415" y="116" width="82" height="25" rx="6" fill="#087762"/><text x="425" y="133" font-size="11" fill="white">＋ New case</text>
+  <g fill="white" stroke="#e8eeee"><rect x="184" y="156" width="97" height="64" rx="6"/><rect x="291" y="156" width="97" height="64" rx="6"/><rect x="398" y="156" width="99" height="64" rx="6"/><rect x="184" y="233" width="313" height="128" rx="7"/></g>
+  <g font-size="11" fill="#4e6663"><text x="196" y="176">Total cases</text><text x="303" y="176">In review</text><text x="410" y="176">Completed</text></g>
+  <g font-size="22" font-weight="bold"><text x="196" y="206">128</text><text x="303" y="206">32</text><text x="410" y="206">96</text></g>
+  <text x="197" y="254" font-weight="bold" font-size="12">Case activity</text>
+  <path d="M195 317Q213 290 232 296T268 287T309 290T351 280T388 284T431 279T487 266V338H195Z" fill="url(#area)"/>
+  <path d="M195 317Q213 290 232 296T268 287T309 290T351 280T388 284T431 279T487 266" fill="none" stroke="#179578" stroke-width="3"/>
+</svg>

@@ -1,16 +1,17 @@
-# React + Vite
+# Ratikant Patil · Java Full Stack Developer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page portfolio with project summaries, an accessible resume download and direct contact links. The project illustrations are original interface mockups with sample data. Each project links to its own source repository.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22 or newer. No dependencies, API keys or installation step are required.
 
-## React Compiler
+- Run `npm run dev` and open [the local preview](http://127.0.0.1:4173).
+- Run `npm test` to check syntax, build and validate the published files, links and host configuration.
+- Run `npm run build` to rebuild after editing. Restart the preview when adding files.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing and deployment
 
-## Expanding the ESLint configuration
+Edit portfolio content in `index.html`, presentation in `src/index.css` and interactions in `src/main.js`. The portrait and resume live in `public/`. The included DM Sans, Manrope and Fraunces fonts are distributed with their licenses under `public/fonts/`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Netlify and Vercel use the same build command and publish only `dist/`. Both configurations include redirects from the previous page paths and security headers. Use [the security policy](SECURITY.md) for reporting issues.

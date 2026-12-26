@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
+
+const read = path => readFileSync(path, 'utf8')
+const html = read('dist/index.html')
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1])
+const vercel = JSON.parse(read('vercel.json'))
+const netlify = read('netlify.toml')
+
+test('Section links, dialogs and project repositories agree', () => {
+  assert.equal(new Set(ids).size, ids.length)
+  for (const [, id] of html.matchAll(/(?:href="#|aria-labelledby="|aria-controls="|data-dialog=")([^"]+)"/g)) {
+    assert.ok(ids.includes(id), id)
+  }
+  const projects = [...html.matchAll(/<article class="project"[\s\S]*?<\/article>/g)]
+  assert.equal(projects.length, 3)
+  for (const [project] of projects) {
+    const urls = [...project.matchAll(/href="(https:\/\/github.com\/RatiPatil\/[^"]+)"/g)]
+    assert.equal(urls.length, 2)
+    assert.equal(urls[0][1], urls[1][1])
+  }
+})
+
+test('All local assets resolve and a PDF is included', () => {
+  for (const [,path] of (html + read('dist/index.css')).matchAll(/(?:src="|href="|url\()(\/[^")]+)/g)) {
+    assert.ok(existsSync('dist' + path), path)
+  }
+  assert.ok(read('dist/resume/Ratikant_Patil_Resume.pdf').startsWith('%PDF-'))
+  assert.ok(read('dist/images/ratikant-patil.webp').startsWith('RIFF'))
+})
+
+test('Build contains only approved web assets and no external resources', () => {
+  for (const path of readdirSync('dist', { recursive: true, withFileTypes: true })) {
+    if (!path.isDirectory()) assert.match(path.name, /^(?:index\.html|index\.css|main\.js|theme\.js|Ratikant_Patil_Resume\.pdf|ratikant-patil\.webp|[\w-]+\.woff|[\w-]+-OFL\.txt|[\w-]+\.svg)$/)
+  }
+  assert.doesNotMatch(html, /<(?:script|img|link)\b[^>]*(?:src|href)="(?!\/(?!\/))/i)
+  assert.doesNotMatch(html, /\son\w+=|<iframe|javascript:/i)
+  for (const [tag] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(tag, /rel="noopener noreferrer"/)
+})
+
+test('Both hosts enforce matching policies and support old bookmarks', () => {
+  for (const {key,value} of vercel.headers[0].headers) {
+    assert.ok(netlify.includes(key + ' = "' + value + '"'))
+  }
+  const csp = vercel.headers[0].headers.find(header => header.key === 'Content-Security-Policy').value
+  assert.match(csp, /default-src 'none'/)
+  assert.match(csp, /frame-ancestors 'none'/)
+  assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/)
+  for (const route of vercel.redirects) {
+    assert.ok(ids.includes(route.destination.slice(2)))
+    assert.ok(netlify.includes('from = "' + route.source + '"'))
+  }
+})
