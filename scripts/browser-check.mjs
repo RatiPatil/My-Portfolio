@@ -63,6 +63,17 @@ try {
       await page.keyboard.press('Escape')
       await modal.waitFor({state:'hidden'})
     }
+    const addresses = ['ratikantpatil413@gmail.com', 'patilratikant8@gmail.com']
+    const shortcuts = page.locator('.profiles a[href^="mailto:"]')
+    assert.deepEqual(await shortcuts.evaluateAll(links => links.map(link => link.href)), Array(2).fill('mailto:' + addresses[0]))
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'], { origin:base })
+    for (const email of addresses) {
+      const link = page.getByRole('link', { name:email, exact:true })
+      assert.equal(await link.getAttribute('href'), 'mailto:' + email)
+      await page.getByRole('button', { name:'Copy ' + email }).click()
+      await page.getByRole('status').filter({ hasText:email + ' copied' }).waitFor()
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), email)
+    }
     await page.locator('.theme').click()
     await page.waitForSelector('html[data-theme="light"]')
     assert.deepEqual(errors, [])

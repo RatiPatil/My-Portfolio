@@ -166,12 +166,14 @@ dialog .button {margin:24px 8px 0 0; padding:0 18px; font-size:15px}
 .skills svg {background:none; border:none; padding:0; width:28px; height:28px}
 #contact {background:radial-gradient(ellipse 58% 200% at 92% 80%,#3568fa1f,transparent),var(--paper); border-block:1px solid var(--line)}
 .contact {padding-block:78px}
-.contact-actions {position:relative; gap:14px}
+.contact-emails {position:relative; display:grid; gap:14px; max-width:100%}
+.contact-actions {gap:14px; justify-content:space-between}
+.contact-actions + .contact-actions a {font-size:clamp(16px,1.5vw,21px); color:var(--secondary); border-color:var(--edge)}
 .contact-actions a {font-size:clamp(18px,2vw,28px); letter-spacing:-.03em; border-bottom:1px solid var(--accent)}
 .contact-actions a:hover,footer a:hover {color:var(--accent)}
-.contact-actions button {border:1px solid var(--edge)}
+.contact-actions button {flex:none; border:1px solid var(--edge)}
 .contact-actions button svg {width:18px}
-.contact-actions span {position:absolute; top:110%; right:0; font-size:14px; color:var(--accent)}
+.contact-emails [role=status] {position:absolute; top:106%; right:0; font-size:14px; color:var(--accent)}
 footer {padding-block:28px; color:var(--text)}
 footer p,footer>a {font-size:14px}
 footer .profiles svg {width:19px}

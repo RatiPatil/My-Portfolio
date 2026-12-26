@@ -125,20 +125,23 @@ for (const link of document.querySelectorAll('[data-dialog]')) {
   })
 }
 
-const copy = document.querySelector('#copy-email')
-const message = document.querySelector('[role=status]')
+const message = document.querySelector('.contact-emails [role=status]')
 let timeout
-if (navigator.clipboard?.writeText) copy.hidden = false
-copy.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(copy.previousElementSibling.textContent.trim())
-    message.textContent = 'Email copied'
-  } catch {
-    message.textContent = 'Select the email address to copy it.'
-  }
-  clearTimeout(timeout)
-  timeout = setTimeout(() => { message.textContent = '' }, 2600)
-})
+for (const row of document.querySelectorAll('.contact-actions')) {
+  const copy = row.querySelector('button')
+  const address = row.querySelector('a').textContent.trim()
+  if (navigator.clipboard?.writeText) copy.hidden = false
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address)
+      message.textContent = address + ' copied'
+    } catch {
+      message.textContent = 'Select the email address to copy it.'
+    }
+    clearTimeout(timeout)
+    timeout = setTimeout(() => { message.textContent = '' }, 2600)
+  })
+}
 
 if ('IntersectionObserver' in window && !reduced.matches) {
   const observer = new IntersectionObserver(entries => {

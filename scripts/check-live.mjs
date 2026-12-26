@@ -11,6 +11,7 @@ function checkPage(bytes) {
   const demos = [...html.matchAll(/<a\b[^>]*class=["']?live\b[^>]*>/g)].map(match => match[0])
   return /<link[^>]+rel=["']?icon["']?[^>]+ratikant-r\.svg/.test(html) &&
     html.includes('Java Full Stack Intern') && html.includes('I co-founded Codovate') &&
+    html.includes('mailto:ratikantpatil413@gmail.com') && html.includes('mailto:patilratikant8@gmail.com') &&
     html.includes('/resume/Ratikant_Patil_Resume.pdf') && html.includes('portrait-shape') &&
     demos.some(tag => tag.includes('https://codovate.in/')) &&
     demos.some(tag => tag.includes('https://pharmasafe-frontend.onrender.com/'))
